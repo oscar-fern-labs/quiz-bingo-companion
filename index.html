@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Bingo Companion</title>
+    <title>🚀 Cosmic Quiz Bingo 🚀</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap');
+
         * {
             margin: 0;
             padding: 0;
@@ -12,35 +14,140 @@
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Orbitron', sans-serif;
+            background: #000000;
             min-height: 100vh;
             padding: 20px;
-            color: #333;
+            color: #00ffff;
+            overflow-x: hidden;
+            position: relative;
         }
 
+        /* Animated Starfield Background */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Animated particles */
+        .particle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Glowing container */
         .container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
+            background: rgba(0, 10, 30, 0.85);
+            border-radius: 30px;
             padding: 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            box-shadow: 
+                0 0 80px rgba(0, 255, 255, 0.3),
+                inset 0 0 40px rgba(0, 255, 255, 0.1);
+            border: 2px solid rgba(0, 255, 255, 0.3);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ffff, #ff00ff, #ffff00, #00ffff);
+            border-radius: 30px;
+            z-index: -1;
+            animation: borderGlow 4s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
         }
 
         h1 {
             text-align: center;
-            color: #5a67d8;
+            color: #00ffff;
             margin-bottom: 10px;
-            font-size: 2.5em;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 3em;
+            text-shadow: 
+                0 0 10px #00ffff,
+                0 0 20px #00ffff,
+                0 0 30px #00ffff,
+                0 0 40px #00ffff;
+            animation: titlePulse 2s ease-in-out infinite;
+            letter-spacing: 5px;
+            font-weight: 900;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { 
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff;
+            }
+            50% { 
+                text-shadow: 
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 50px #00ffff;
+            }
         }
 
         .subtitle {
             text-align: center;
-            color: #666;
+            color: #ff00ff;
             margin-bottom: 30px;
-            font-size: 1.1em;
+            font-size: 1.2em;
+            text-shadow: 0 0 10px #ff00ff;
+            letter-spacing: 2px;
         }
 
         .player-info {
@@ -49,19 +156,32 @@
         }
 
         .player-info input {
-            padding: 12px 20px;
-            font-size: 1.1em;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            width: 300px;
+            padding: 15px 25px;
+            font-size: 1.2em;
+            border: 2px solid #00ffff;
+            border-radius: 15px;
+            width: 350px;
             text-align: center;
             transition: all 0.3s ease;
+            background: rgba(0, 30, 60, 0.7);
+            color: #00ffff;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
         }
 
         .player-info input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #ff00ff;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 255, 0.6),
+                inset 0 0 20px rgba(255, 0, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .player-info input::placeholder {
+            color: rgba(0, 255, 255, 0.5);
         }
 
         .game-container {
@@ -73,17 +193,21 @@
 
         /* Answers Panel */
         .answers-panel {
-            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            background: rgba(0, 20, 40, 0.8);
             padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.2),
+                inset 0 0 30px rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
         }
 
         .answers-panel h2 {
-            color: #5a67d8;
+            color: #00ffff;
             margin-bottom: 15px;
-            font-size: 1.3em;
+            font-size: 1.5em;
             text-align: center;
+            text-shadow: 0 0 10px #00ffff;
         }
 
         .round-section {
@@ -91,12 +215,15 @@
         }
 
         .round-section h3 {
-            color: #666;
+            color: #ffff00;
             margin-bottom: 10px;
-            font-size: 1.1em;
-            padding: 8px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 8px;
+            font-size: 1.2em;
+            padding: 10px;
+            background: rgba(255, 255, 0, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 0, 0.3);
+            text-shadow: 0 0 10px #ffff00;
+            text-align: center;
         }
 
         .answer-grid {
@@ -112,35 +239,47 @@
         }
 
         .answer-item label {
-            font-weight: 600;
-            color: #fff;
-            background: #8b92d8;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(135deg, #00ffff, #00cccc);
             border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 0.9em;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            animation: labelFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes labelFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
         }
 
         .round-2 .answer-item label {
-            background: #f56565;
+            background: linear-gradient(135deg, #ff00ff, #cc00cc);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
         }
 
         .answer-item input {
             flex: 1;
-            padding: 6px 10px;
-            border: 1px solid #e2e8f0;
-            border-radius: 6px;
+            padding: 8px 12px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            border-radius: 8px;
             font-size: 0.95em;
             transition: all 0.3s ease;
+            background: rgba(0, 40, 80, 0.5);
+            color: #00ffff;
+            font-family: 'Share Tech Mono', monospace;
         }
 
         .answer-item input:focus {
             outline: none;
-            border-color: #667eea;
-            background: #f7fafc;
+            border-color: #ff00ff;
+            background: rgba(0, 40, 80, 0.8);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.4);
         }
 
         /* Bingo Grid */
@@ -152,29 +291,35 @@
 
         .bingo-grid {
             display: grid;
-            grid-template-columns: repeat(6, 80px);
-            grid-template-rows: repeat(6, 80px);
-            gap: 4px;
-            background: #2d3748;
-            padding: 10px;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            grid-template-columns: repeat(6, 90px);
+            grid-template-rows: repeat(6, 90px);
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 
+                0 0 50px rgba(0, 255, 255, 0.4),
+                inset 0 0 30px rgba(0, 255, 255, 0.1);
             margin-bottom: 20px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
         }
 
         .grid-cell {
-            background: #fff;
+            background: linear-gradient(135deg, rgba(0, 40, 80, 0.9), rgba(0, 20, 60, 0.9));
             border: 2px solid transparent;
-            border-radius: 8px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.3em;
+            font-size: 1.5em;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
+            color: #00ffff;
+            text-shadow: 0 0 10px #00ffff;
+            box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2);
         }
 
         .grid-cell::before {
@@ -184,134 +329,214 @@
             left: 50%;
             width: 0;
             height: 0;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            background: radial-gradient(circle, rgba(0, 255, 255, 0.4), transparent);
             transform: translate(-50%, -50%);
-            transition: width 0.3s ease, height 0.3s ease;
+            transition: width 0.5s ease, height 0.5s ease;
+            border-radius: 50%;
+        }
+
+        .grid-cell:hover {
+            transform: scale(1.1) translateZ(20px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.6),
+                inset 0 0 30px rgba(0, 255, 255, 0.3);
+            z-index: 10;
         }
 
         .grid-cell:hover::before {
-            width: 100px;
-            height: 100px;
+            width: 120px;
+            height: 120px;
         }
 
         .grid-cell.blue-zone {
-            background: linear-gradient(135deg, #a8c0ff 0%, #c8d6ff 100%);
-            color: #2d3748;
+            background: linear-gradient(135deg, rgba(0, 100, 255, 0.6), rgba(0, 50, 200, 0.6));
+            border-color: rgba(0, 150, 255, 0.5);
+            box-shadow: 
+                0 0 20px rgba(0, 100, 255, 0.4),
+                inset 0 0 20px rgba(0, 150, 255, 0.2);
         }
 
         .grid-cell.red-zone {
-            background: linear-gradient(135deg, #ffb8b8 0%, #ffd4d4 100%);
-            color: #2d3748;
+            background: linear-gradient(135deg, rgba(255, 0, 100, 0.6), rgba(200, 0, 100, 0.6));
+            border-color: rgba(255, 0, 150, 0.5);
+            box-shadow: 
+                0 0 20px rgba(255, 0, 100, 0.4),
+                inset 0 0 20px rgba(255, 0, 150, 0.2);
         }
 
         .grid-cell.marked {
-            background: linear-gradient(135deg, #48bb78 0%, #68d391 100%) !important;
-            color: white;
-            animation: markAnimation 0.5s ease;
-            transform: scale(1.05);
+            background: linear-gradient(135deg, #00ff00, #00cc00) !important;
+            color: #000 !important;
+            animation: markAnimation 0.6s ease, rotateCell 2s ease-in-out infinite;
+            transform: scale(1.15);
+            box-shadow: 
+                0 0 40px rgba(0, 255, 0, 0.8),
+                inset 0 0 30px rgba(0, 255, 0, 0.4);
         }
 
         .grid-cell.failed {
-            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%) !important;
-            color: white;
-            animation: failAnimation 0.5s ease;
+            background: linear-gradient(135deg, #ff0066, #cc0044) !important;
+            color: #fff !important;
+            animation: failAnimation 0.6s ease, shake 0.5s ease;
+            box-shadow: 
+                0 0 40px rgba(255, 0, 100, 0.8),
+                inset 0 0 30px rgba(255, 0, 100, 0.4);
         }
 
         .grid-cell.pattern-complete {
-            animation: pulseGlow 1s ease infinite;
+            animation: pulseGlow 1s ease infinite, rainbow 3s linear infinite;
         }
 
         @keyframes markAnimation {
             0% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.2) rotate(5deg); }
-            100% { transform: scale(1.05) rotate(0deg); }
+            25% { transform: scale(1.3) rotate(10deg); }
+            50% { transform: scale(1.2) rotate(-10deg); }
+            75% { transform: scale(1.25) rotate(5deg); }
+            100% { transform: scale(1.15) rotate(0deg); }
         }
 
         @keyframes failAnimation {
             0%, 100% { transform: translateX(0); }
-            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
-            20%, 40%, 60%, 80% { transform: translateX(5px); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px) rotate(-5deg); }
+            20%, 40%, 60%, 80% { transform: translateX(8px) rotate(5deg); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
         }
 
         @keyframes pulseGlow {
-            0%, 100% { box-shadow: 0 0 20px rgba(72, 187, 120, 0.8); }
-            50% { box-shadow: 0 0 40px rgba(72, 187, 120, 1); }
+            0%, 100% { 
+                box-shadow: 
+                    0 0 40px rgba(0, 255, 0, 0.8),
+                    inset 0 0 30px rgba(0, 255, 0, 0.4);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 80px rgba(0, 255, 0, 1),
+                    inset 0 0 50px rgba(0, 255, 0, 0.6);
+            }
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes rotateCell {
+            0%, 100% { transform: scale(1.15) rotateZ(0deg); }
+            50% { transform: scale(1.15) rotateZ(360deg); }
         }
 
         /* Controls */
         .controls {
             display: flex;
-            gap: 15px;
+            gap: 20px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         .btn {
-            padding: 12px 24px;
-            font-size: 1em;
-            font-weight: 600;
-            border: none;
-            border-radius: 10px;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 700;
+            border: 2px solid;
+            border-radius: 15px;
             cursor: pointer;
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s;
+            border-radius: 50%;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: linear-gradient(135deg, #00ffff, #0099ff);
+            color: #000;
+            border-color: #00ffff;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.8);
         }
 
         .btn-success {
-            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
-            color: white;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            border-color: #00ff00;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
         }
 
         .btn-success:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(72, 187, 120, 0.4);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.8);
         }
 
         .btn-danger {
-            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
-            color: white;
+            background: linear-gradient(135deg, #ff0066, #cc0044);
+            color: #fff;
+            border-color: #ff0066;
+            box-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
         }
 
         .btn-danger:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(252, 129, 129, 0.4);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 40px rgba(255, 0, 100, 0.8);
         }
 
         /* Score Panel */
         .score-panel {
-            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            background: rgba(0, 20, 40, 0.8);
             padding: 20px;
-            border-radius: 15px;
-            color: white;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            color: #00ffff;
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.3),
+                inset 0 0 30px rgba(255, 215, 0, 0.05);
+            border: 1px solid rgba(255, 215, 0, 0.3);
         }
 
         /* Rules Panel */
         .rules-panel {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            background: rgba(20, 0, 40, 0.8);
             padding: 20px;
-            border-radius: 15px;
-            color: white;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 20px;
+            color: #ff00ff;
+            box-shadow: 
+                0 0 30px rgba(255, 0, 255, 0.3),
+                inset 0 0 30px rgba(255, 0, 255, 0.05);
+            border: 1px solid rgba(255, 0, 255, 0.3);
             margin-bottom: 20px;
         }
 
         .rules-panel h2 {
             margin-bottom: 15px;
-            font-size: 1.3em;
+            font-size: 1.5em;
             text-align: center;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 0 10px #ff00ff;
         }
 
         .rules-list {
@@ -320,134 +545,234 @@
         }
 
         .rules-list li {
-            background: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 0, 255, 0.1);
             padding: 10px;
             margin-bottom: 8px;
-            border-radius: 8px;
+            border-radius: 10px;
             backdrop-filter: blur(10px);
             position: relative;
-            padding-left: 30px;
+            padding-left: 35px;
+            border: 1px solid rgba(255, 0, 255, 0.2);
         }
 
         .rules-list li::before {
-            content: "✦";
+            content: "★";
             position: absolute;
             left: 10px;
-            color: #fff;
+            color: #ffff00;
             font-weight: bold;
+            font-size: 1.2em;
+            animation: starSpin 4s linear infinite;
+        }
+
+        @keyframes starSpin {
+            0%, 100% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .rules-list li strong {
-            color: #ffe066;
+            color: #ffff00;
+            text-shadow: 0 0 5px #ffff00;
         }
 
         .score-panel h2 {
             margin-bottom: 20px;
             font-size: 1.5em;
             text-align: center;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 0 10px #ffd700;
+            color: #ffd700;
         }
 
         .score-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px;
-            margin-bottom: 8px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 10px;
             backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 215, 0, 0.2);
         }
 
         .score-item.achieved {
-            background: rgba(72, 187, 120, 0.3);
-            animation: achievementPulse 0.5s ease;
+            background: rgba(0, 255, 0, 0.2);
+            animation: achievementPulse 0.5s ease, scoreGlow 2s ease-in-out infinite;
+            border-color: rgba(0, 255, 0, 0.5);
         }
 
         @keyframes achievementPulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            50% { transform: scale(1.08); }
             100% { transform: scale(1); }
+        }
+
+        @keyframes scoreGlow {
+            0%, 100% { box-shadow: 0 0 10px rgba(0, 255, 0, 0.5); }
+            50% { box-shadow: 0 0 25px rgba(0, 255, 0, 0.8); }
         }
 
         .score-label {
             font-weight: 600;
+            color: #00ffff;
         }
 
         .score-value {
-            font-size: 1.2em;
+            font-size: 1.3em;
             font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
         }
 
         .total-score {
             margin-top: 15px;
             padding-top: 15px;
-            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid rgba(255, 215, 0, 0.3);
             font-size: 1.3em;
+        }
+
+        .total-score .score-value {
+            font-size: 2em;
+            animation: totalPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes totalPulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 0 0 10px #ffd700;
+            }
+            50% { 
+                transform: scale(1.1);
+                text-shadow: 0 0 20px #ffd700, 0 0 30px #ffd700;
+            }
         }
 
         /* Round Indicator */
         .round-indicator {
             text-align: center;
             margin: 20px 0;
-            padding: 15px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border-radius: 10px;
-            font-size: 1.2em;
-            font-weight: 600;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2));
+            color: #00ffff;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            letter-spacing: 3px;
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.4),
+                inset 0 0 30px rgba(0, 255, 255, 0.1);
+            border: 2px solid rgba(0, 255, 255, 0.5);
+            animation: indicatorPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes indicatorPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+            }
+            50% { 
+                transform: scale(1.02);
+                box-shadow: 0 0 50px rgba(0, 255, 255, 0.6);
+            }
         }
 
         /* Responsive Design */
-        @media (max-width: 1200px) {
+        @media (max-width: 1400px) {
             .game-container {
                 grid-template-columns: 1fr;
             }
 
             .bingo-grid {
-                grid-template-columns: repeat(6, 70px);
-                grid-template-rows: repeat(6, 70px);
+                grid-template-columns: repeat(6, 75px);
+                grid-template-rows: repeat(6, 75px);
             }
         }
 
         @media (max-width: 600px) {
             .bingo-grid {
-                grid-template-columns: repeat(6, 50px);
-                grid-template-rows: repeat(6, 50px);
+                grid-template-columns: repeat(6, 55px);
+                grid-template-rows: repeat(6, 55px);
             }
 
             .grid-cell {
-                font-size: 1em;
+                font-size: 1.1em;
             }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        /* Special Effects */
+        .cosmic-particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: cosmicFloat 15s infinite linear;
+            z-index: -1;
+        }
+
+        @keyframes cosmicFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(200px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Rocket emoji animation */
+        .rocket {
+            display: inline-block;
+            animation: rocketFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes rocketFloat {
+            0%, 100% { transform: translateY(0) rotate(45deg); }
+            50% { transform: translateY(-10px) rotate(45deg); }
         }
     </style>
 </head>
 <body>
+    <!-- Starfield Background -->
+    <div class="starfield">
+        <div class="stars" id="stars"></div>
+    </div>
+
     <div class="container">
-        <h1>🎯 Quiz Bingo Companion 🎯</h1>
-        <p class="subtitle">Your interactive 6×6 game board for Quiz Bingo! (36 squares - not all 40 answers will fit)</p>
+        <h1><span class="rocket">🚀</span> COSMIC QUIZ BINGO <span class="rocket">🚀</span></h1>
+        <p class="subtitle">⭐ Navigate the Stars of Knowledge - 6×6 Space Grid ⭐</p>
         
         <div class="player-info">
-            <input type="text" id="playerName" placeholder="Enter your team/player name">
+            <input type="text" id="playerName" placeholder="🛸 Enter Your Cosmic Callsign 🛸">
         </div>
 
-        <div class="round-indicator" id="roundIndicator">Question Phase: Answer Questions 1-40</div>
+        <div class="round-indicator" id="roundIndicator">🌌 MISSION PHASE: Answer Questions 1-40 🌌</div>
 
         <div class="game-container">
             <!-- Answers Panel -->
             <div class="answers-panel">
-                <h2>📝 Your Answers</h2>
+                <h2>📡 MISSION LOG</h2>
                 
                 <div class="round-section round-1">
-                    <h3>Questions 1-20</h3>
+                    <h3>🔵 Sector 1-20</h3>
                     <div class="answer-grid" id="round1Answers"></div>
                 </div>
 
                 <div class="round-section round-2">
-                    <h3>Questions 21-40</h3>
+                    <h3>🔴 Sector 21-40</h3>
                     <div class="answer-grid" id="round2Answers"></div>
                 </div>
             </div>
@@ -457,8 +782,8 @@
                 <div class="bingo-grid" id="bingoGrid"></div>
                 
                 <div class="controls">
-                    <button class="btn btn-success" onclick="startBingo()">Start Bingo!</button>
-                    <button class="btn btn-danger" onclick="resetGame()">Reset Game</button>
+                    <button class="btn btn-success" onclick="startBingo()">🚀 LAUNCH BINGO!</button>
+                    <button class="btn btn-danger" onclick="resetGame()">♻️ RESET MISSION</button>
                 </div>
             </div>
 
@@ -466,35 +791,35 @@
             <div class="side-panels">
                 <!-- Rules Panel -->
                 <div class="rules-panel">
-                    <h2>📋 Game Rules</h2>
+                    <h2>📋 MISSION PROTOCOL</h2>
                     <ul class="rules-list">
-                        <li><strong>Setup:</strong> Write answers to 40 questions as they're asked</li>
-                        <li><strong>Grid:</strong> Place your answers (1-40) in the 6x6 grid (36 squares)</li>
-                        <li><strong>Blue Zone:</strong> Left 3 columns for answers 1-20</li>
-                        <li><strong>Red Zone:</strong> Right 3 columns for answers 21-40</li>
-                        <li><strong>Question Phase:</strong> Freely edit answers and grid placement</li>
-                        <li><strong>BINGO Phase:</strong> Mark correct answers green, wrong ones red</li>
-                        <li><strong>Scoring:</strong> 1 point per correct answer</li>
-                        <li><strong>Bonus:</strong> Complete rows, columns, diagonal, or corners for extra points</li>
+                        <li><strong>Setup:</strong> Log answers to 40 stellar questions</li>
+                        <li><strong>Grid:</strong> Deploy answers (1-40) across 6x6 grid</li>
+                        <li><strong>Blue Sector:</strong> Left columns for answers 1-20</li>
+                        <li><strong>Red Sector:</strong> Right columns for answers 21-40</li>
+                        <li><strong>Mission Phase:</strong> Configure grid layout freely</li>
+                        <li><strong>BINGO Phase:</strong> Mark hits (green) and misses (red)</li>
+                        <li><strong>Scoring:</strong> 1 point per direct hit</li>
+                        <li><strong>Bonus:</strong> Complete formations for extra points!</li>
                     </ul>
                 </div>
 
                 <!-- Score Panel -->
                 <div class="score-panel">
-                    <h2>🏆 Score Board</h2>
+                    <h2>🏆 SCORE MATRIX</h2>
                     
                     <div class="score-item" id="correctAnswers">
-                        <span class="score-label">Correct Answers:</span>
+                        <span class="score-label">Direct Hits:</span>
                         <span class="score-value">0</span>
                     </div>
                     
                     <div class="score-item" id="rowsScore">
-                        <span class="score-label">Rows Completed:</span>
+                        <span class="score-label">Rows Complete:</span>
                         <span class="score-value">0</span>
                     </div>
                     
                     <div class="score-item" id="columnsScore">
-                        <span class="score-label">Columns Completed:</span>
+                        <span class="score-label">Columns Complete:</span>
                         <span class="score-value">0</span>
                     </div>
                     
@@ -514,7 +839,7 @@
                     </div>
                     
                     <div class="score-item total-score">
-                        <span class="score-label">TOTAL SCORE:</span>
+                        <span class="score-label">⭐ TOTAL SCORE:</span>
                         <span class="score-value" id="totalScore">0</span>
                     </div>
                 </div>
@@ -523,6 +848,67 @@
     </div>
 
     <script>
+        // Create starfield
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 200;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'cosmic-particle';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 20 + 's';
+                star.style.animationDuration = (Math.random() * 20 + 10) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        createStars();
+
+        // Sound Effects using Web Audio API
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(frequency, duration, type = 'sine', volume = 0.3) {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = frequency;
+            oscillator.type = type;
+            gainNode.gain.value = volume;
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + duration);
+        }
+
+        function playSuccessSound() {
+            // Ascending tone
+            playSound(440, 0.1, 'sine');
+            setTimeout(() => playSound(550, 0.1, 'sine'), 100);
+            setTimeout(() => playSound(660, 0.15, 'sine'), 200);
+        }
+
+        function playErrorSound() {
+            // Descending harsh tone
+            playSound(300, 0.1, 'sawtooth');
+            setTimeout(() => playSound(200, 0.15, 'sawtooth'), 100);
+        }
+
+        function playClickSound() {
+            playSound(800, 0.05, 'square', 0.2);
+        }
+
+        function playCompletionSound() {
+            // Victory fanfare
+            playSound(523, 0.2, 'sine');
+            setTimeout(() => playSound(659, 0.2, 'sine'), 200);
+            setTimeout(() => playSound(784, 0.2, 'sine'), 400);
+            setTimeout(() => playSound(1047, 0.3, 'sine'), 600);
+        }
+
         // Game State
         let currentRound = 1;
         let gridNumbers = Array(36).fill(null);
@@ -530,58 +916,57 @@
         let failedCells = new Set();
         let playerAnswers = {};
         let correctAnswers = new Set();
-        let bingoMode = false;
-        let previousScores = { rows: 0, columns: 0, diagonal: false, corners: false };
+        let bingoStarted = false;
+        let selectedCell = null;
 
-        // Initialize the game
+        // Initialize game
         function initGame() {
             createAnswerInputs();
             createBingoGrid();
             loadGameState();
+            updateRoundIndicator();
         }
 
         // Create answer input fields
         function createAnswerInputs() {
             const round1Container = document.getElementById('round1Answers');
             const round2Container = document.getElementById('round2Answers');
-            
-            // Round 1: Questions 1-20
+
             for (let i = 1; i <= 20; i++) {
-                const answerItem = document.createElement('div');
-                answerItem.className = 'answer-item';
-                answerItem.innerHTML = `
+                const div = document.createElement('div');
+                div.className = 'answer-item';
+                div.innerHTML = `
                     <label>${i}</label>
-                    <input type="text" id="answer${i}" placeholder="Answer" 
-                           onchange="saveAnswer(${i}, this.value)">
+                    <input type="text" id="answer${i}" placeholder="Answer ${i}" 
+                           oninput="saveAnswer(${i}, this.value)">
                 `;
-                round1Container.appendChild(answerItem);
+                round1Container.appendChild(div);
             }
-            
-            // Round 2: Questions 21-40
+
             for (let i = 21; i <= 40; i++) {
-                const answerItem = document.createElement('div');
-                answerItem.className = 'answer-item';
-                answerItem.innerHTML = `
+                const div = document.createElement('div');
+                div.className = 'answer-item';
+                div.innerHTML = `
                     <label>${i}</label>
-                    <input type="text" id="answer${i}" placeholder="Answer" 
-                           onchange="saveAnswer(${i}, this.value)">
+                    <input type="text" id="answer${i}" placeholder="Answer ${i}" 
+                           oninput="saveAnswer(${i}, this.value)">
                 `;
-                round2Container.appendChild(answerItem);
+                round2Container.appendChild(div);
             }
         }
 
-        // Create the bingo grid
+        // Create bingo grid
         function createBingoGrid() {
             const grid = document.getElementById('bingoGrid');
-            grid.innerHTML = '';
             
             for (let i = 0; i < 36; i++) {
                 const cell = document.createElement('div');
                 cell.className = 'grid-cell';
-                cell.dataset.index = i;
+                cell.id = `cell${i}`;
                 
-                // Set color zones - left half blue, right half red
-                if (i % 6 < 3) {
+                // Add zone classes
+                const col = i % 6;
+                if (col < 3) {
                     cell.classList.add('blue-zone');
                 } else {
                     cell.classList.add('red-zone');
@@ -592,394 +977,391 @@
             }
         }
 
-        // Handle cell click
+        // Handle cell clicks
         function handleCellClick(index) {
-            if (bingoMode) {
-                toggleBingoMark(index);
-            } else {
-                placeNumber(index);
-            }
-        }
-
-        // Place a number in the grid during question rounds
-        function placeNumber(index) {
-            if (bingoMode) return;
+            playClickSound();
             
-            const cell = document.querySelector(`[data-index="${index}"]`);
-            const isBlueZone = cell.classList.contains('blue-zone');
-            const isRedZone = cell.classList.contains('red-zone');
-            
-            // Determine the appropriate number range based on the zone
-            let minNum, maxNum, zoneMessage;
-            if (isBlueZone) {
-                minNum = 1;
-                maxNum = 20;
-                zoneMessage = 'Blue zone: Numbers 1-20';
-            } else {
-                minNum = 21;
-                maxNum = 40;
-                zoneMessage = 'Red zone: Numbers 21-40';
-            }
-            
-            // Clear cell if it has a number
-            if (gridNumbers[index] !== null) {
-                if (confirm(`Clear number ${gridNumbers[index]} from this cell?`)) {
-                    gridNumbers[index] = null;
+            if (!bingoStarted) {
+                // In question phase - place numbers
+                if (selectedCell !== null) {
+                    // Move number from selected cell to this cell
+                    const number = gridNumbers[selectedCell];
+                    gridNumbers[index] = number;
+                    gridNumbers[selectedCell] = null;
+                    selectedCell = null;
+                    updateGrid();
                     saveGameState();
-                    updateGridDisplay();
-                    return;
-                }
-            }
-            
-            const number = prompt(`${zoneMessage}\nEnter a number between ${minNum} and ${maxNum}:\n(Click Cancel to clear cell)`);
-            if (number === null) return;
-            
-            if (number === '') {
-                gridNumbers[index] = null;
-                saveGameState();
-                updateGridDisplay();
-                return;
-            }
-            
-            const num = parseInt(number);
-            if (isNaN(num) || num < minNum || num > maxNum) {
-                alert(`Please enter a valid number between ${minNum} and ${maxNum} for this ${isBlueZone ? 'blue' : 'red'} zone`);
-                return;
-            }
-            
-            // Check if number is already placed
-            const existingIndex = gridNumbers.indexOf(num);
-            if (existingIndex !== -1 && existingIndex !== index) {
-                if (confirm(`Number ${num} is already placed. Move it here?`)) {
-                    gridNumbers[existingIndex] = null;
-                    updateGridDisplay();
+                } else if (gridNumbers[index] !== null) {
+                    // Select this cell to move
+                    selectedCell = index;
+                    updateGrid();
                 } else {
-                    return;
+                    // Prompt for number
+                    const cell = document.getElementById(`cell${index}`);
+                    const col = index % 6;
+                    const validRange = col < 3 ? '1-20' : '21-40';
+                    const minNum = col < 3 ? 1 : 21;
+                    const maxNum = col < 3 ? 20 : 40;
+                    
+                    const number = prompt(`Enter a number (${validRange}):`);
+                    if (number) {
+                        const num = parseInt(number);
+                        if (num >= minNum && num <= maxNum) {
+                            // Check if number already exists
+                            const existingIndex = gridNumbers.indexOf(num);
+                            if (existingIndex !== -1) {
+                                alert(`Number ${num} is already placed in the grid!`);
+                                return;
+                            }
+                            gridNumbers[index] = num;
+                            playSuccessSound();
+                            updateGrid();
+                            saveGameState();
+                        } else {
+                            alert(`Please enter a number in the range ${validRange}`);
+                            playErrorSound();
+                        }
+                    }
+                }
+            } else {
+                // In BINGO phase - mark cells
+                if (gridNumbers[index] !== null) {
+                    if (markedCells.has(index)) {
+                        // Currently marked as correct -> mark as failed
+                        markedCells.delete(index);
+                        failedCells.add(index);
+                        correctAnswers.delete(gridNumbers[index]);
+                        playErrorSound();
+                    } else if (failedCells.has(index)) {
+                        // Currently marked as failed -> unmark
+                        failedCells.delete(index);
+                        playClickSound();
+                    } else {
+                        // Unmarked -> mark as correct
+                        markedCells.add(index);
+                        correctAnswers.add(gridNumbers[index]);
+                        playSuccessSound();
+                    }
+                    updateGrid();
+                    updateScore();
+                    saveGameState();
                 }
             }
-            
-            gridNumbers[index] = num;
-            saveGameState();
-            updateGridDisplay();
-        }
-
-        // Toggle bingo mark during Round 3
-        function toggleBingoMark(index) {
-            if (!bingoMode) return;
-            
-            const number = gridNumbers[index];
-            if (!number) return;
-            
-            const cell = document.querySelector(`[data-index="${index}"]`);
-            
-            if (markedCells.has(index)) {
-                // Already marked as correct, now mark as failed
-                markedCells.delete(index);
-                failedCells.add(index);
-                correctAnswers.delete(number); // Remove from correct answers
-                cell.classList.remove('marked');
-                cell.classList.add('failed');
-            } else if (failedCells.has(index)) {
-                // Already marked as failed, now unmark
-                failedCells.delete(index);
-                cell.classList.remove('failed');
-            } else {
-                // Not marked, mark as correct
-                markedCells.add(index);
-                correctAnswers.add(number);
-                cell.classList.add('marked');
-            }
-            
-            updateScore();
-            checkPatterns();
-            saveGameState();
         }
 
         // Update grid display
-        function updateGridDisplay() {
+        function updateGrid() {
             for (let i = 0; i < 36; i++) {
-                const cell = document.querySelector(`[data-index="${i}"]`);
+                const cell = document.getElementById(`cell${i}`);
                 const number = gridNumbers[i];
                 
-                if (number) {
-                    cell.textContent = number;
-                } else {
-                    cell.textContent = '';
-                }
+                // Clear previous states
+                cell.classList.remove('marked', 'failed', 'pattern-complete', 'selected');
                 
-                // Restore marked/failed states if in bingo mode
-                if (bingoMode) {
+                if (number !== null) {
+                    cell.textContent = number;
+                    
                     if (markedCells.has(i)) {
                         cell.classList.add('marked');
                     } else if (failedCells.has(i)) {
                         cell.classList.add('failed');
                     }
+                } else {
+                    cell.textContent = '';
                 }
+                
+                // Highlight selected cell in question phase
+                if (!bingoStarted && selectedCell === i) {
+                    cell.style.border = '3px solid #ffff00';
+                    cell.style.boxShadow = '0 0 30px rgba(255, 255, 0, 0.8)';
+                } else {
+                    cell.style.border = '2px solid transparent';
+                }
+            }
+            
+            // Highlight completed patterns
+            if (bingoStarted) {
+                highlightCompletedPatterns();
             }
         }
 
-        // Check for completed patterns
-        function checkPatterns() {
-            const cells = document.querySelectorAll('.grid-cell');
-            cells.forEach(c => c.classList.remove('pattern-complete'));
-            
-            let rowsCompleted = 0;
-            let columnsCompleted = 0;
-            let diagonalCompleted = false;
-            let cornersCompleted = false;
-            
-            // Check rows (6 rows)
+        // Highlight completed patterns
+        function highlightCompletedPatterns() {
+            // Check rows
             for (let row = 0; row < 6; row++) {
                 let complete = true;
-                const rowIndices = [];
                 for (let col = 0; col < 6; col++) {
                     const index = row * 6 + col;
-                    rowIndices.push(index);
-                    if (!markedCells.has(index) || !gridNumbers[index]) {
+                    if (!markedCells.has(index) || gridNumbers[index] === null) {
                         complete = false;
                         break;
                     }
                 }
                 if (complete) {
-                    rowsCompleted++;
-                    rowIndices.forEach(i => {
-                        document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
-                    });
+                    for (let col = 0; col < 6; col++) {
+                        const index = row * 6 + col;
+                        document.getElementById(`cell${index}`).classList.add('pattern-complete');
+                    }
                 }
             }
             
-            // Check columns (6 columns)
+            // Check columns
             for (let col = 0; col < 6; col++) {
                 let complete = true;
-                const colIndices = [];
                 for (let row = 0; row < 6; row++) {
                     const index = row * 6 + col;
-                    colIndices.push(index);
-                    if (!markedCells.has(index) || !gridNumbers[index]) {
+                    if (!markedCells.has(index) || gridNumbers[index] === null) {
                         complete = false;
                         break;
                     }
                 }
                 if (complete) {
-                    columnsCompleted++;
-                    colIndices.forEach(i => {
-                        document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
-                    });
+                    for (let row = 0; row < 6; row++) {
+                        const index = row * 6 + col;
+                        document.getElementById(`cell${index}`).classList.add('pattern-complete');
+                    }
                 }
             }
             
-            // Check main diagonal (top-left to bottom-right in 6x6)
-            let mainDiagonalComplete = true;
-            const mainDiagIndices = [];
+            // Check main diagonal
+            let mainDiagComplete = true;
             for (let i = 0; i < 6; i++) {
                 const index = i * 6 + i;
-                mainDiagIndices.push(index);
-                if (!markedCells.has(index) || !gridNumbers[index]) {
-                    mainDiagonalComplete = false;
+                if (!markedCells.has(index) || gridNumbers[index] === null) {
+                    mainDiagComplete = false;
                     break;
                 }
             }
-            if (mainDiagonalComplete) {
-                diagonalCompleted = true;
-                mainDiagIndices.forEach(i => {
-                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
-                });
+            if (mainDiagComplete) {
+                for (let i = 0; i < 6; i++) {
+                    const index = i * 6 + i;
+                    document.getElementById(`cell${index}`).classList.add('pattern-complete');
+                }
             }
             
-            // Check anti-diagonal (bottom-left to top-right in 6x6)
-            let antiDiagonalComplete = true;
-            const antiDiagIndices = [];
-            for (let i = 0; i < 6; i++) {
-                const index = (5 - i) * 6 + i;  // Row decreases as column increases
-                antiDiagIndices.push(index);
-                if (!markedCells.has(index) || !gridNumbers[index]) {
-                    antiDiagonalComplete = false;
+            // Check corners
+            const corners = [0, 5, 30, 35];
+            let cornersComplete = true;
+            for (const index of corners) {
+                if (!markedCells.has(index) || gridNumbers[index] === null) {
+                    cornersComplete = false;
                     break;
                 }
             }
-            if (antiDiagonalComplete) {
-                diagonalCompleted = true;
-                antiDiagIndices.forEach(i => {
-                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
-                });
+            if (cornersComplete) {
+                for (const index of corners) {
+                    document.getElementById(`cell${index}`).classList.add('pattern-complete');
+                }
             }
-            
-            // Check four corners in 6x6 grid
-            const corners = [0, 5, 30, 35]; // Top-left, top-right, bottom-left, bottom-right
-            cornersCompleted = corners.every(i => markedCells.has(i) && gridNumbers[i]);
-            if (cornersCompleted) {
-                corners.forEach(i => {
-                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
-                });
-            }
-            
-            // Store current scores for comparison
-            previousScores = {
-                rows: rowsCompleted,
-                columns: columnsCompleted,
-                diagonal: diagonalCompleted,
-                corners: cornersCompleted
-            };
-            
-            // Update score display
-            updateScoreDisplay(rowsCompleted, columnsCompleted, diagonalCompleted, cornersCompleted);
         }
 
-        // Update score display
-        function updateScoreDisplay(rows, columns, diagonal, corners) {
-            document.querySelector('#rowsScore .score-value').textContent = rows;
-            document.querySelector('#columnsScore .score-value').textContent = columns;
-            document.querySelector('#diagonalScore .score-value').textContent = diagonal ? '✓' : '✗';
-            document.querySelector('#cornersScore .score-value').textContent = corners ? '✓' : '✗';
+        // Start BINGO phase
+        function startBingo() {
+            if (bingoStarted) {
+                alert('BINGO is already in progress!');
+                return;
+            }
             
-            // Add achieved class for animation
-            if (rows > 0) document.getElementById('rowsScore').classList.add('achieved');
-            if (columns > 0) document.getElementById('columnsScore').classList.add('achieved');
-            if (diagonal) document.getElementById('diagonalScore').classList.add('achieved');
-            if (corners) document.getElementById('cornersScore').classList.add('achieved');
+            // Check if grid has any numbers
+            const hasNumbers = gridNumbers.some(n => n !== null);
+            if (!hasNumbers) {
+                alert('Please place some numbers on the grid first!');
+                playErrorSound();
+                return;
+            }
             
-            // Calculate total score
-            let total = correctAnswers.size; // 1 point per correct answer
-            total += rows + columns; // 1 point per completed row/column
-            if (diagonal) total += 1;
-            if (corners) total += 1;
-            
-            document.getElementById('totalScore').textContent = total;
+            if (confirm('🚀 Ready to launch BINGO phase? You won\'t be able to modify the grid anymore!')) {
+                bingoStarted = true;
+                selectedCell = null;
+                playCompletionSound();
+                updateRoundIndicator();
+                updateGrid();
+                saveGameState();
+                
+                // Add visual effect
+                document.querySelector('.round-indicator').style.animation = 'none';
+                setTimeout(() => {
+                    document.querySelector('.round-indicator').style.animation = 'indicatorPulse 3s ease-in-out infinite, rainbow 5s linear infinite';
+                }, 10);
+            }
         }
 
         // Update score
         function updateScore() {
-            document.querySelector('#correctAnswers .score-value').textContent = correctAnswers.size;
-            checkPatterns();
+            let correct = correctAnswers.size;
+            let rows = 0;
+            let cols = 0;
+            let mainDiag = 0;
+            let corners = 0;
+            
+            // Count completed rows
+            for (let row = 0; row < 6; row++) {
+                let complete = true;
+                for (let col = 0; col < 6; col++) {
+                    const index = row * 6 + col;
+                    if (!markedCells.has(index) || gridNumbers[index] === null) {
+                        complete = false;
+                        break;
+                    }
+                }
+                if (complete) rows++;
+            }
+            
+            // Count completed columns
+            for (let col = 0; col < 6; col++) {
+                let complete = true;
+                for (let row = 0; row < 6; row++) {
+                    const index = row * 6 + col;
+                    if (!markedCells.has(index) || gridNumbers[index] === null) {
+                        complete = false;
+                        break;
+                    }
+                }
+                if (complete) cols++;
+            }
+            
+            // Check main diagonal
+            let mainDiagComplete = true;
+            for (let i = 0; i < 6; i++) {
+                const index = i * 6 + i;
+                if (!markedCells.has(index) || gridNumbers[index] === null) {
+                    mainDiagComplete = false;
+                    break;
+                }
+            }
+            if (mainDiagComplete) mainDiag = 1;
+            
+            // Check four corners
+            const cornerIndices = [0, 5, 30, 35];
+            let cornersComplete = true;
+            for (const index of cornerIndices) {
+                if (!markedCells.has(index) || gridNumbers[index] === null) {
+                    cornersComplete = false;
+                    break;
+                }
+            }
+            if (cornersComplete) corners = 1;
+            
+            // Calculate bonus
+            let bonus = rows + cols + mainDiag + corners;
+            
+            // Update display
+            updateScoreItem('correctAnswers', correct, correct > 0);
+            updateScoreItem('rowsScore', rows, rows > 0);
+            updateScoreItem('columnsScore', cols, cols > 0);
+            updateScoreItem('diagonalScore', mainDiag, mainDiag > 0);
+            updateScoreItem('cornersScore', corners, corners > 0);
+            updateScoreItem('bonusScore', bonus, bonus > 0);
+            
+            const total = correct + bonus;
+            document.getElementById('totalScore').textContent = total;
+            
+            // Play completion sound when bonus achieved
+            if (rows > 0 || cols > 0 || mainDiag > 0 || corners > 0) {
+                playCompletionSound();
+            }
+        }
+
+        function updateScoreItem(id, value, achieved) {
+            const item = document.getElementById(id);
+            item.querySelector('.score-value').textContent = value;
+            if (achieved) {
+                item.classList.add('achieved');
+            } else {
+                item.classList.remove('achieved');
+            }
         }
 
         // Save answer
-        function saveAnswer(questionNumber, answer) {
-            playerAnswers[questionNumber] = answer;
-            saveGameState();
-        }
-
-        // Start Bingo mode
-        function startBingo() {
-            if (!confirm('Start BINGO round? Grid placement will be locked, but you can still update your answers.')) {
-                return;
-            }
-            
-            bingoMode = true;
-            document.getElementById('roundIndicator').textContent = 'BINGO Phase: Mark your correct answers!';
-            alert('BINGO phase activated! Click on numbers to mark them as correct (green) or incorrect (red). You can still update your answers on the left.');
-            
-            // Note: We don't disable answer inputs anymore - players can adjust answers freely
-            
+        function saveAnswer(number, value) {
+            playerAnswers[number] = value;
             saveGameState();
         }
 
         // Reset game
         function resetGame() {
-            if (!confirm('Are you sure you want to reset the entire game?')) {
-                return;
+            if (confirm('🔄 Reset mission? All progress will be lost!')) {
+                gridNumbers = Array(36).fill(null);
+                markedCells = new Set();
+                failedCells = new Set();
+                correctAnswers = new Set();
+                bingoStarted = false;
+                selectedCell = null;
+                playClickSound();
+                updateGrid();
+                updateRoundIndicator();
+                updateScore();
+                saveGameState();
             }
-            
-            currentRound = 1;
-            gridNumbers = Array(36).fill(null);
-            markedCells.clear();
-            failedCells.clear();
-            playerAnswers = {};
-            correctAnswers.clear();
-            bingoMode = false;
-            previousScores = { rows: 0, columns: 0, diagonal: false, corners: false };
-            
-            // Clear inputs
-            document.querySelectorAll('input[type="text"]').forEach(input => {
-                input.value = '';
-            });
-            
-            // Reset display
-            document.getElementById('roundIndicator').textContent = 'Question Phase: Answer Questions 1-40';
-            createBingoGrid();
-            
-            // Reset scores
-            document.querySelectorAll('.score-value').forEach(elem => {
-                elem.textContent = '0';
-            });
-            document.querySelectorAll('.score-item').forEach(elem => {
-                elem.classList.remove('achieved');
-            });
-            
-            // Clear diagonals and corners
-            document.querySelector('#diagonalScore .score-value').textContent = '✗';
-            document.querySelector('#cornersScore .score-value').textContent = '✗';
-            
-            localStorage.removeItem('quizBingoState');
+        }
+
+        // Update round indicator
+        function updateRoundIndicator() {
+            const indicator = document.getElementById('roundIndicator');
+            if (!bingoStarted) {
+                indicator.textContent = '🌌 MISSION PHASE: Answer Questions 1-40 🌌';
+                indicator.style.background = 'linear-gradient(135deg, rgba(0, 255, 255, 0.2), rgba(255, 0, 255, 0.2))';
+            } else {
+                indicator.textContent = '⚡ BINGO ACTIVE: Mark Your Hits! ⚡';
+                indicator.style.background = 'linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(255, 215, 0, 0.3))';
+            }
         }
 
         // Save game state to localStorage
         function saveGameState() {
-            const state = {
-                currentRound,
+            const gameState = {
                 gridNumbers,
                 markedCells: Array.from(markedCells),
                 failedCells: Array.from(failedCells),
                 playerAnswers,
                 correctAnswers: Array.from(correctAnswers),
-                bingoMode,
-                playerName: document.getElementById('playerName').value,
-                previousScores
+                bingoStarted,
+                playerName: document.getElementById('playerName').value
             };
-            localStorage.setItem('quizBingoState', JSON.stringify(state));
+            localStorage.setItem('cosmicBingoGameState', JSON.stringify(gameState));
         }
 
         // Load game state from localStorage
         function loadGameState() {
-            const savedState = localStorage.getItem('quizBingoState');
-            if (savedState) {
-                const state = JSON.parse(savedState);
-                currentRound = state.currentRound || 1;
-                // Handle migration from 42 cells to 36 cells
-                if (state.gridNumbers && state.gridNumbers.length === 42) {
-                    // Migrate old 7x6 grid to 6x6 grid (keep first 6 rows)
-                    gridNumbers = state.gridNumbers.slice(0, 36);
-                } else {
-                    gridNumbers = state.gridNumbers || Array(36).fill(null);
-                }
-                markedCells = new Set(state.markedCells ? state.markedCells.filter(i => i < 36) : []);
-                failedCells = new Set(state.failedCells ? state.failedCells.filter(i => i < 36) : []);
-                playerAnswers = state.playerAnswers || {};
-                correctAnswers = new Set(state.correctAnswers || []);
-                bingoMode = state.bingoMode || false;
-                previousScores = state.previousScores || { rows: 0, columns: 0, diagonal: false, corners: false };
+            const saved = localStorage.getItem('cosmicBingoGameState');
+            if (saved) {
+                const gameState = JSON.parse(saved);
+                gridNumbers = gameState.gridNumbers || Array(36).fill(null);
+                markedCells = new Set(gameState.markedCells || []);
+                failedCells = new Set(gameState.failedCells || []);
+                playerAnswers = gameState.playerAnswers || {};
+                correctAnswers = new Set(gameState.correctAnswers || []);
+                bingoStarted = gameState.bingoStarted || false;
                 
                 // Restore player name
-                if (state.playerName) {
-                    document.getElementById('playerName').value = state.playerName;
+                if (gameState.playerName) {
+                    document.getElementById('playerName').value = gameState.playerName;
                 }
                 
                 // Restore answers
-                Object.entries(playerAnswers).forEach(([q, answer]) => {
-                    const input = document.getElementById(`answer${q}`);
-                    if (input) input.value = answer;
-                });
-                
-                // Update phase indicator
-                if (bingoMode) {
-                    document.getElementById('roundIndicator').textContent = 'BINGO Phase: Mark your correct answers!';
-                } else {
-                    document.getElementById('roundIndicator').textContent = 'Question Phase: Answer Questions 1-40';
+                for (let i = 1; i <= 40; i++) {
+                    if (playerAnswers[i]) {
+                        const input = document.getElementById(`answer${i}`);
+                        if (input) input.value = playerAnswers[i];
+                    }
                 }
                 
-                // Note: We don't disable inputs anymore - players can adjust answers anytime
-                
-                // Update displays
-                updateGridDisplay();
-                updateScore();
+                updateGrid();
+                updateRoundIndicator();
+                if (bingoStarted) {
+                    updateScore();
+                }
             }
         }
 
-        // Auto-save player name
-        document.getElementById('playerName').addEventListener('input', saveGameState);
+        // Save player name
+        document.getElementById('playerName').addEventListener('input', function() {
+            saveGameState();
+        });
 
-        // Initialize game on load
-        window.onload = initGame;
+        // Initialize the game
+        initGame();
     </script>
 </body>
 </html>
+
