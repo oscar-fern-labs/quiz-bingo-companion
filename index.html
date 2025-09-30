@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bingo Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5a67d8;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .player-info {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .player-info input {
+            padding: 12px 20px;
+            font-size: 1.1em;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            width: 300px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .player-info input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .game-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* Answers Panel */
+        .answers-panel {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .answers-panel h2 {
+            color: #5a67d8;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+        }
+
+        .round-section {
+            margin-bottom: 20px;
+        }
+
+        .round-section h3 {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .answer-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-item label {
+            font-weight: 600;
+            color: #fff;
+            background: #8b92d8;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9em;
+        }
+
+        .round-2 .answer-item label {
+            background: #f56565;
+        }
+
+        .answer-item input {
+            flex: 1;
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+        }
+
+        .answer-item input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        /* Bingo Grid */
+        .grid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .bingo-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 80px);
+            grid-template-rows: repeat(6, 80px);
+            gap: 4px;
+            background: #2d3748;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .grid-cell {
+            background: #fff;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .grid-cell::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease, height 0.3s ease;
+        }
+
+        .grid-cell:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+
+        .grid-cell.blue-zone {
+            background: linear-gradient(135deg, #a8c0ff 0%, #c8d6ff 100%);
+            color: #2d3748;
+        }
+
+        .grid-cell.red-zone {
+            background: linear-gradient(135deg, #ffb8b8 0%, #ffd4d4 100%);
+            color: #2d3748;
+        }
+
+        .grid-cell.marked {
+            background: linear-gradient(135deg, #48bb78 0%, #68d391 100%) !important;
+            color: white;
+            animation: markAnimation 0.5s ease;
+            transform: scale(1.05);
+        }
+
+        .grid-cell.failed {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%) !important;
+            color: white;
+            animation: failAnimation 0.5s ease;
+        }
+
+        .grid-cell.pattern-complete {
+            animation: pulseGlow 1s ease infinite;
+        }
+
+        @keyframes markAnimation {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1.05) rotate(0deg); }
+        }
+
+        @keyframes failAnimation {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(72, 187, 120, 0.8); }
+            50% { box-shadow: 0 0 40px rgba(72, 187, 120, 1); }
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(72, 187, 120, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(252, 129, 129, 0.4);
+        }
+
+        /* Score Panel */
+        .score-panel {
+            background: linear-gradient(135deg, #ffd89b 0%, #19547b 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Rules Panel */
+        .rules-panel {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .rules-panel h2 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .rules-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rules-list li {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .rules-list li::before {
+            content: "✦";
+            position: absolute;
+            left: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .rules-list li strong {
+            color: #ffe066;
+        }
+
+        .score-panel h2 {
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .score-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-item.achieved {
+            background: rgba(72, 187, 120, 0.3);
+            animation: achievementPulse 0.5s ease;
+        }
+
+        @keyframes achievementPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .score-label {
+            font-weight: 600;
+        }
+
+        .score-value {
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .total-score {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            font-size: 1.3em;
+        }
+
+        /* Round Indicator */
+        .round-indicator {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .game-container {
+                grid-template-columns: 1fr;
+            }
+
+            .bingo-grid {
+                grid-template-columns: repeat(6, 70px);
+                grid-template-rows: repeat(6, 70px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .bingo-grid {
+                grid-template-columns: repeat(6, 50px);
+                grid-template-rows: repeat(6, 50px);
+            }
+
+            .grid-cell {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Quiz Bingo Companion 🎯</h1>
+        <p class="subtitle">Your interactive 6×6 game board for Quiz Bingo! (36 squares - not all 40 answers will fit)</p>
+        
+        <div class="player-info">
+            <input type="text" id="playerName" placeholder="Enter your team/player name">
+        </div>
+
+        <div class="round-indicator" id="roundIndicator">Question Phase: Answer Questions 1-40</div>
+
+        <div class="game-container">
+            <!-- Answers Panel -->
+            <div class="answers-panel">
+                <h2>📝 Your Answers</h2>
+                
+                <div class="round-section round-1">
+                    <h3>Questions 1-20</h3>
+                    <div class="answer-grid" id="round1Answers"></div>
+                </div>
+
+                <div class="round-section round-2">
+                    <h3>Questions 21-40</h3>
+                    <div class="answer-grid" id="round2Answers"></div>
+                </div>
+            </div>
+
+            <!-- Bingo Grid -->
+            <div class="grid-container">
+                <div class="bingo-grid" id="bingoGrid"></div>
+                
+                <div class="controls">
+                    <button class="btn btn-success" onclick="startBingo()">Start Bingo!</button>
+                    <button class="btn btn-danger" onclick="resetGame()">Reset Game</button>
+                </div>
+            </div>
+
+            <!-- Score and Rules Panel -->
+            <div class="side-panels">
+                <!-- Rules Panel -->
+                <div class="rules-panel">
+                    <h2>📋 Game Rules</h2>
+                    <ul class="rules-list">
+                        <li><strong>Setup:</strong> Write answers to 40 questions as they're asked</li>
+                        <li><strong>Grid:</strong> Place your answers (1-40) in the 6x6 grid (36 squares)</li>
+                        <li><strong>Blue Zone:</strong> Left 3 columns for answers 1-20</li>
+                        <li><strong>Red Zone:</strong> Right 3 columns for answers 21-40</li>
+                        <li><strong>Question Phase:</strong> Freely edit answers and grid placement</li>
+                        <li><strong>BINGO Phase:</strong> Mark correct answers green, wrong ones red</li>
+                        <li><strong>Scoring:</strong> 1 point per correct answer</li>
+                        <li><strong>Bonus:</strong> Complete rows, columns, diagonal, or corners for extra points</li>
+                    </ul>
+                </div>
+
+                <!-- Score Panel -->
+                <div class="score-panel">
+                    <h2>🏆 Score Board</h2>
+                    
+                    <div class="score-item" id="correctAnswers">
+                        <span class="score-label">Correct Answers:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item" id="rowsScore">
+                        <span class="score-label">Rows Completed:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item" id="columnsScore">
+                        <span class="score-label">Columns Completed:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item" id="diagonalScore">
+                        <span class="score-label">Main Diagonal:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item" id="cornersScore">
+                        <span class="score-label">Four Corners:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item" id="bonusScore">
+                        <span class="score-label">Bonus Points:</span>
+                        <span class="score-value">0</span>
+                    </div>
+                    
+                    <div class="score-item total-score">
+                        <span class="score-label">TOTAL SCORE:</span>
+                        <span class="score-value" id="totalScore">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let currentRound = 1;
+        let gridNumbers = Array(36).fill(null);
+        let markedCells = new Set();
+        let failedCells = new Set();
+        let playerAnswers = {};
+        let correctAnswers = new Set();
+        let bingoMode = false;
+        let previousScores = { rows: 0, columns: 0, diagonal: false, corners: false };
+
+        // Initialize the game
+        function initGame() {
+            createAnswerInputs();
+            createBingoGrid();
+            loadGameState();
+        }
+
+        // Create answer input fields
+        function createAnswerInputs() {
+            const round1Container = document.getElementById('round1Answers');
+            const round2Container = document.getElementById('round2Answers');
+            
+            // Round 1: Questions 1-20
+            for (let i = 1; i <= 20; i++) {
+                const answerItem = document.createElement('div');
+                answerItem.className = 'answer-item';
+                answerItem.innerHTML = `
+                    <label>${i}</label>
+                    <input type="text" id="answer${i}" placeholder="Answer" 
+                           onchange="saveAnswer(${i}, this.value)">
+                `;
+                round1Container.appendChild(answerItem);
+            }
+            
+            // Round 2: Questions 21-40
+            for (let i = 21; i <= 40; i++) {
+                const answerItem = document.createElement('div');
+                answerItem.className = 'answer-item';
+                answerItem.innerHTML = `
+                    <label>${i}</label>
+                    <input type="text" id="answer${i}" placeholder="Answer" 
+                           onchange="saveAnswer(${i}, this.value)">
+                `;
+                round2Container.appendChild(answerItem);
+            }
+        }
+
+        // Create the bingo grid
+        function createBingoGrid() {
+            const grid = document.getElementById('bingoGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < 36; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.dataset.index = i;
+                
+                // Set color zones - left half blue, right half red
+                if (i % 6 < 3) {
+                    cell.classList.add('blue-zone');
+                } else {
+                    cell.classList.add('red-zone');
+                }
+                
+                cell.onclick = () => handleCellClick(i);
+                grid.appendChild(cell);
+            }
+        }
+
+        // Handle cell click
+        function handleCellClick(index) {
+            if (bingoMode) {
+                toggleBingoMark(index);
+            } else {
+                placeNumber(index);
+            }
+        }
+
+        // Place a number in the grid during question rounds
+        function placeNumber(index) {
+            if (bingoMode) return;
+            
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            const isBlueZone = cell.classList.contains('blue-zone');
+            const isRedZone = cell.classList.contains('red-zone');
+            
+            // Determine the appropriate number range based on the zone
+            let minNum, maxNum, zoneMessage;
+            if (isBlueZone) {
+                minNum = 1;
+                maxNum = 20;
+                zoneMessage = 'Blue zone: Numbers 1-20';
+            } else {
+                minNum = 21;
+                maxNum = 40;
+                zoneMessage = 'Red zone: Numbers 21-40';
+            }
+            
+            // Clear cell if it has a number
+            if (gridNumbers[index] !== null) {
+                if (confirm(`Clear number ${gridNumbers[index]} from this cell?`)) {
+                    gridNumbers[index] = null;
+                    saveGameState();
+                    updateGridDisplay();
+                    return;
+                }
+            }
+            
+            const number = prompt(`${zoneMessage}\nEnter a number between ${minNum} and ${maxNum}:\n(Click Cancel to clear cell)`);
+            if (number === null) return;
+            
+            if (number === '') {
+                gridNumbers[index] = null;
+                saveGameState();
+                updateGridDisplay();
+                return;
+            }
+            
+            const num = parseInt(number);
+            if (isNaN(num) || num < minNum || num > maxNum) {
+                alert(`Please enter a valid number between ${minNum} and ${maxNum} for this ${isBlueZone ? 'blue' : 'red'} zone`);
+                return;
+            }
+            
+            // Check if number is already placed
+            const existingIndex = gridNumbers.indexOf(num);
+            if (existingIndex !== -1 && existingIndex !== index) {
+                if (confirm(`Number ${num} is already placed. Move it here?`)) {
+                    gridNumbers[existingIndex] = null;
+                    updateGridDisplay();
+                } else {
+                    return;
+                }
+            }
+            
+            gridNumbers[index] = num;
+            saveGameState();
+            updateGridDisplay();
+        }
+
+        // Toggle bingo mark during Round 3
+        function toggleBingoMark(index) {
+            if (!bingoMode) return;
+            
+            const number = gridNumbers[index];
+            if (!number) return;
+            
+            const cell = document.querySelector(`[data-index="${index}"]`);
+            
+            if (markedCells.has(index)) {
+                // Already marked as correct, now mark as failed
+                markedCells.delete(index);
+                failedCells.add(index);
+                correctAnswers.delete(number); // Remove from correct answers
+                cell.classList.remove('marked');
+                cell.classList.add('failed');
+            } else if (failedCells.has(index)) {
+                // Already marked as failed, now unmark
+                failedCells.delete(index);
+                cell.classList.remove('failed');
+            } else {
+                // Not marked, mark as correct
+                markedCells.add(index);
+                correctAnswers.add(number);
+                cell.classList.add('marked');
+            }
+            
+            updateScore();
+            checkPatterns();
+            saveGameState();
+        }
+
+        // Update grid display
+        function updateGridDisplay() {
+            for (let i = 0; i < 36; i++) {
+                const cell = document.querySelector(`[data-index="${i}"]`);
+                const number = gridNumbers[i];
+                
+                if (number) {
+                    cell.textContent = number;
+                } else {
+                    cell.textContent = '';
+                }
+                
+                // Restore marked/failed states if in bingo mode
+                if (bingoMode) {
+                    if (markedCells.has(i)) {
+                        cell.classList.add('marked');
+                    } else if (failedCells.has(i)) {
+                        cell.classList.add('failed');
+                    }
+                }
+            }
+        }
+
+        // Check for completed patterns
+        function checkPatterns() {
+            const cells = document.querySelectorAll('.grid-cell');
+            cells.forEach(c => c.classList.remove('pattern-complete'));
+            
+            let rowsCompleted = 0;
+            let columnsCompleted = 0;
+            let diagonalCompleted = false;
+            let cornersCompleted = false;
+            
+            // Check rows (6 rows)
+            for (let row = 0; row < 6; row++) {
+                let complete = true;
+                const rowIndices = [];
+                for (let col = 0; col < 6; col++) {
+                    const index = row * 6 + col;
+                    rowIndices.push(index);
+                    if (!markedCells.has(index) || !gridNumbers[index]) {
+                        complete = false;
+                        break;
+                    }
+                }
+                if (complete) {
+                    rowsCompleted++;
+                    rowIndices.forEach(i => {
+                        document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
+                    });
+                }
+            }
+            
+            // Check columns (6 columns)
+            for (let col = 0; col < 6; col++) {
+                let complete = true;
+                const colIndices = [];
+                for (let row = 0; row < 6; row++) {
+                    const index = row * 6 + col;
+                    colIndices.push(index);
+                    if (!markedCells.has(index) || !gridNumbers[index]) {
+                        complete = false;
+                        break;
+                    }
+                }
+                if (complete) {
+                    columnsCompleted++;
+                    colIndices.forEach(i => {
+                        document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
+                    });
+                }
+            }
+            
+            // Check main diagonal (top-left to bottom-right in 6x6)
+            let mainDiagonalComplete = true;
+            const mainDiagIndices = [];
+            for (let i = 0; i < 6; i++) {
+                const index = i * 6 + i;
+                mainDiagIndices.push(index);
+                if (!markedCells.has(index) || !gridNumbers[index]) {
+                    mainDiagonalComplete = false;
+                    break;
+                }
+            }
+            if (mainDiagonalComplete) {
+                diagonalCompleted = true;
+                mainDiagIndices.forEach(i => {
+                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
+                });
+            }
+            
+            // Check anti-diagonal (bottom-left to top-right in 6x6)
+            let antiDiagonalComplete = true;
+            const antiDiagIndices = [];
+            for (let i = 0; i < 6; i++) {
+                const index = (5 - i) * 6 + i;  // Row decreases as column increases
+                antiDiagIndices.push(index);
+                if (!markedCells.has(index) || !gridNumbers[index]) {
+                    antiDiagonalComplete = false;
+                    break;
+                }
+            }
+            if (antiDiagonalComplete) {
+                diagonalCompleted = true;
+                antiDiagIndices.forEach(i => {
+                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
+                });
+            }
+            
+            // Check four corners in 6x6 grid
+            const corners = [0, 5, 30, 35]; // Top-left, top-right, bottom-left, bottom-right
+            cornersCompleted = corners.every(i => markedCells.has(i) && gridNumbers[i]);
+            if (cornersCompleted) {
+                corners.forEach(i => {
+                    document.querySelector(`[data-index="${i}"]`).classList.add('pattern-complete');
+                });
+            }
+            
+            // Store current scores for comparison
+            previousScores = {
+                rows: rowsCompleted,
+                columns: columnsCompleted,
+                diagonal: diagonalCompleted,
+                corners: cornersCompleted
+            };
+            
+            // Update score display
+            updateScoreDisplay(rowsCompleted, columnsCompleted, diagonalCompleted, cornersCompleted);
+        }
+
+        // Update score display
+        function updateScoreDisplay(rows, columns, diagonal, corners) {
+            document.querySelector('#rowsScore .score-value').textContent = rows;
+            document.querySelector('#columnsScore .score-value').textContent = columns;
+            document.querySelector('#diagonalScore .score-value').textContent = diagonal ? '✓' : '✗';
+            document.querySelector('#cornersScore .score-value').textContent = corners ? '✓' : '✗';
+            
+            // Add achieved class for animation
+            if (rows > 0) document.getElementById('rowsScore').classList.add('achieved');
+            if (columns > 0) document.getElementById('columnsScore').classList.add('achieved');
+            if (diagonal) document.getElementById('diagonalScore').classList.add('achieved');
+            if (corners) document.getElementById('cornersScore').classList.add('achieved');
+            
+            // Calculate total score
+            let total = correctAnswers.size; // 1 point per correct answer
+            total += rows + columns; // 1 point per completed row/column
+            if (diagonal) total += 1;
+            if (corners) total += 1;
+            
+            document.getElementById('totalScore').textContent = total;
+        }
+
+        // Update score
+        function updateScore() {
+            document.querySelector('#correctAnswers .score-value').textContent = correctAnswers.size;
+            checkPatterns();
+        }
+
+        // Save answer
+        function saveAnswer(questionNumber, answer) {
+            playerAnswers[questionNumber] = answer;
+            saveGameState();
+        }
+
+        // Start Bingo mode
+        function startBingo() {
+            if (!confirm('Start BINGO round? Grid placement will be locked, but you can still update your answers.')) {
+                return;
+            }
+            
+            bingoMode = true;
+            document.getElementById('roundIndicator').textContent = 'BINGO Phase: Mark your correct answers!';
+            alert('BINGO phase activated! Click on numbers to mark them as correct (green) or incorrect (red). You can still update your answers on the left.');
+            
+            // Note: We don't disable answer inputs anymore - players can adjust answers freely
+            
+            saveGameState();
+        }
+
+        // Reset game
+        function resetGame() {
+            if (!confirm('Are you sure you want to reset the entire game?')) {
+                return;
+            }
+            
+            currentRound = 1;
+            gridNumbers = Array(36).fill(null);
+            markedCells.clear();
+            failedCells.clear();
+            playerAnswers = {};
+            correctAnswers.clear();
+            bingoMode = false;
+            previousScores = { rows: 0, columns: 0, diagonal: false, corners: false };
+            
+            // Clear inputs
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.value = '';
+            });
+            
+            // Reset display
+            document.getElementById('roundIndicator').textContent = 'Question Phase: Answer Questions 1-40';
+            createBingoGrid();
+            
+            // Reset scores
+            document.querySelectorAll('.score-value').forEach(elem => {
+                elem.textContent = '0';
+            });
+            document.querySelectorAll('.score-item').forEach(elem => {
+                elem.classList.remove('achieved');
+            });
+            
+            // Clear diagonals and corners
+            document.querySelector('#diagonalScore .score-value').textContent = '✗';
+            document.querySelector('#cornersScore .score-value').textContent = '✗';
+            
+            localStorage.removeItem('quizBingoState');
+        }
+
+        // Save game state to localStorage
+        function saveGameState() {
+            const state = {
+                currentRound,
+                gridNumbers,
+                markedCells: Array.from(markedCells),
+                failedCells: Array.from(failedCells),
+                playerAnswers,
+                correctAnswers: Array.from(correctAnswers),
+                bingoMode,
+                playerName: document.getElementById('playerName').value,
+                previousScores
+            };
+            localStorage.setItem('quizBingoState', JSON.stringify(state));
+        }
+
+        // Load game state from localStorage
+        function loadGameState() {
+            const savedState = localStorage.getItem('quizBingoState');
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                currentRound = state.currentRound || 1;
+                // Handle migration from 42 cells to 36 cells
+                if (state.gridNumbers && state.gridNumbers.length === 42) {
+                    // Migrate old 7x6 grid to 6x6 grid (keep first 6 rows)
+                    gridNumbers = state.gridNumbers.slice(0, 36);
+                } else {
+                    gridNumbers = state.gridNumbers || Array(36).fill(null);
+                }
+                markedCells = new Set(state.markedCells ? state.markedCells.filter(i => i < 36) : []);
+                failedCells = new Set(state.failedCells ? state.failedCells.filter(i => i < 36) : []);
+                playerAnswers = state.playerAnswers || {};
+                correctAnswers = new Set(state.correctAnswers || []);
+                bingoMode = state.bingoMode || false;
+                previousScores = state.previousScores || { rows: 0, columns: 0, diagonal: false, corners: false };
+                
+                // Restore player name
+                if (state.playerName) {
+                    document.getElementById('playerName').value = state.playerName;
+                }
+                
+                // Restore answers
+                Object.entries(playerAnswers).forEach(([q, answer]) => {
+                    const input = document.getElementById(`answer${q}`);
+                    if (input) input.value = answer;
+                });
+                
+                // Update phase indicator
+                if (bingoMode) {
+                    document.getElementById('roundIndicator').textContent = 'BINGO Phase: Mark your correct answers!';
+                } else {
+                    document.getElementById('roundIndicator').textContent = 'Question Phase: Answer Questions 1-40';
+                }
+                
+                // Note: We don't disable inputs anymore - players can adjust answers anytime
+                
+                // Update displays
+                updateGridDisplay();
+                updateScore();
+            }
+        }
+
+        // Auto-save player name
+        document.getElementById('playerName').addEventListener('input', saveGameState);
+
+        // Initialize game on load
+        window.onload = initGame;
+    </script>
+</body>
+</html>
